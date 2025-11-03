@@ -8,6 +8,7 @@ import javax.servlet.http.HttpServletResponse;
 import pl.wiktor.model.User;
 import pl.wiktor.repository.H2UserRepository;
 import pl.wiktor.repository.UserRepository;
+import pl.wiktor.security.PasswordUtil;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -57,6 +58,10 @@ public class RegisterServlet extends HttpServlet {
                         Map.of("error", "Email already exists"));
                 return;
             }
+
+            // Hash password before saving
+            String hashedPassword = PasswordUtil.hashPassword(user.getPassword());
+            user.setPassword(hashedPassword);
 
             // Save user
             User savedUser = userRepository.save(user);
