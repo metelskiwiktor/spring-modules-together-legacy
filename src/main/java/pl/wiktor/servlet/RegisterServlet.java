@@ -1,27 +1,25 @@
 package pl.wiktor.servlet;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import pl.wiktor.model.User;
-import pl.wiktor.repository.InMemoryUserRepository;
+import pl.wiktor.repository.H2UserRepository;
 import pl.wiktor.repository.UserRepository;
 
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-@WebServlet("/api/register")
 public class RegisterServlet extends HttpServlet {
     private UserRepository userRepository;
     private ObjectMapper objectMapper;
 
     @Override
     public void init() throws ServletException {
-        userRepository = InMemoryUserRepository.getInstance();
+        userRepository = H2UserRepository.getInstance();
         objectMapper = new ObjectMapper();
     }
 
